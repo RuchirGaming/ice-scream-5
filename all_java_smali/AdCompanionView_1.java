@@ -1,0 +1,36 @@
+package com.facebook.ads.internal.api;
+
+import android.content.Context;
+import android.util.AttributeSet;
+import com.facebook.ads.internal.dynamicloading.DynamicLoaderFactory;
+
+/* JADX INFO: loaded from: /content/extracted_dex/classes2.dex */
+public class AdCompanionView extends AdComponentFrameLayout {
+    private AdCompanionViewApi mAdCompanionViewApi;
+
+    public AdCompanionView(Context context) {
+        super(context);
+        initializeSelf(context);
+    }
+
+    public AdCompanionView(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet);
+        initializeSelf(context);
+    }
+
+    public AdCompanionView(Context context, AttributeSet attributeSet, int i) {
+        super(context, attributeSet, i);
+        initializeSelf(context);
+    }
+
+    private void initializeSelf(Context context) {
+        AdCompanionViewApi adCompanionViewApiCreateAdCompanionViewApi = DynamicLoaderFactory.makeLoader(context).createAdCompanionViewApi();
+        this.mAdCompanionViewApi = adCompanionViewApiCreateAdCompanionViewApi;
+        attachAdComponentViewApi(adCompanionViewApiCreateAdCompanionViewApi);
+        this.mAdCompanionViewApi.initialize(this);
+    }
+
+    public AdCompanionViewApi getAdCompanionViewApi() {
+        return this.mAdCompanionViewApi;
+    }
+}

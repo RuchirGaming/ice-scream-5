@@ -1,0 +1,8 @@
+*.apk
+*.so
+*.dat
+*.zip
+*.tar.gz
+*.jar
+__pycache__/
+.ipynb_checkpoints/

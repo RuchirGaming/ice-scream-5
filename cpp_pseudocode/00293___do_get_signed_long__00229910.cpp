@@ -1,0 +1,12 @@
+
+void __thiscall
+std::__ndk1::num_get<char,std::__ndk1::istreambuf_iterator<char,std::__ndk1::char_traits<char>>>::
+__do_get_signed<long>(void)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x00229918. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*(code *)PTR___do_get_signed<long>_018b6d40)();
+  return;
+}
+

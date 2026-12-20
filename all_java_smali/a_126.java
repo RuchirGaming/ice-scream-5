@@ -1,0 +1,29 @@
+package com.bytedance.sdk.openadsdk.preload.geckox.h;
+
+import android.util.Log;
+
+/* JADX INFO: compiled from: DefaultLogger.java */
+/* JADX INFO: loaded from: /content/extracted_dex/classes2.dex */
+class a implements c {
+    a() {
+    }
+
+    @Override // com.bytedance.sdk.openadsdk.preload.geckox.h.c
+    public void a(String str, Object... objArr) {
+        if (objArr == null) {
+            Log.d(str, "null");
+        } else {
+            Log.d(str, com.bytedance.sdk.openadsdk.preload.geckox.c.b.a().b().a(objArr));
+        }
+    }
+
+    @Override // com.bytedance.sdk.openadsdk.preload.geckox.h.c
+    public void a(String str, String str2, Throwable th) {
+        Log.w(str, str2, th);
+    }
+
+    @Override // com.bytedance.sdk.openadsdk.preload.geckox.h.c
+    public void b(String str, String str2, Throwable th) {
+        Log.e(str, str2, th);
+    }
+}

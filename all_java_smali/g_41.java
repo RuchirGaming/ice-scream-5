@@ -1,0 +1,180 @@
+package com.bytedance.sdk.openadsdk.h;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.media.AudioManager;
+import com.bytedance.sdk.openadsdk.utils.q;
+import com.google.android.exoplayer2.util.MimeTypes;
+import java.lang.ref.WeakReference;
+
+/* JADX INFO: compiled from: VolumeChangeObserver.java */
+/* JADX INFO: loaded from: /content/extracted_dex/classes2.dex */
+public class g {
+    private f b;
+    private a c;
+    private Context d;
+    private AudioManager e;
+    private int a = -1;
+    private boolean f = false;
+    private boolean g = false;
+    private int h = -1;
+
+    public g(Context context) {
+        this.d = context;
+        this.e = (AudioManager) context.getApplicationContext().getSystemService(MimeTypes.BASE_TYPE_AUDIO);
+    }
+
+    public int a() {
+        return this.h;
+    }
+
+    public void a(int i) {
+        this.h = i;
+    }
+
+    public int b() {
+        return this.a;
+    }
+
+    public void b(int i) {
+        this.a = i;
+    }
+
+    public boolean c() {
+        if (!this.g) {
+            return false;
+        }
+        this.g = false;
+        return true;
+    }
+
+    public int d() {
+        try {
+            if (this.e != null) {
+                return this.e.getStreamMaxVolume(3);
+            }
+            return 15;
+        } catch (Throwable th) {
+            q.a("VolumeChangeObserver", "getMaxMusicVolumeError: ", th);
+            return 15;
+        }
+    }
+
+    public void a(boolean z) {
+        a(z, false);
+    }
+
+    public void a(boolean z, boolean z2) {
+        if (this.e == null) {
+            return;
+        }
+        int i = 0;
+        if (z) {
+            int iG = g();
+            if (iG != 0) {
+                this.a = iG;
+            }
+            q.b("VolumeChangeObserver", "mute set volume to 0");
+            this.e.setStreamVolume(3, 0, 0);
+            this.g = true;
+            return;
+        }
+        int iD = this.a;
+        if (iD == 0) {
+            iD = d() / 15;
+        } else {
+            if (iD == -1) {
+                if (!z2) {
+                    return;
+                } else {
+                    iD = d() / 15;
+                }
+            }
+            q.b("VolumeChangeObserver", "not mute set volume to " + iD + " mLastVolume=" + this.a);
+            this.a = -1;
+            this.e.setStreamVolume(3, iD, i);
+            this.g = true;
+        }
+        i = 1;
+        q.b("VolumeChangeObserver", "not mute set volume to " + iD + " mLastVolume=" + this.a);
+        this.a = -1;
+        this.e.setStreamVolume(3, iD, i);
+        this.g = true;
+    }
+
+    public void a(f fVar) {
+        this.b = fVar;
+    }
+
+    public void e() {
+        try {
+            this.c = new a(this);
+            IntentFilter intentFilter = new IntentFilter();
+            intentFilter.addAction("android.media.VOLUME_CHANGED_ACTION");
+            this.d.registerReceiver(this.c, intentFilter);
+            this.f = true;
+        } catch (Throwable th) {
+            q.a("VolumeChangeObserver", "registerReceiverError: ", th);
+        }
+    }
+
+    public void f() {
+        if (this.f) {
+            try {
+                this.d.unregisterReceiver(this.c);
+                this.b = null;
+                this.f = false;
+            } catch (Throwable th) {
+                q.a("VolumeChangeObserver", "unregisterReceiverError: ", th);
+            }
+        }
+    }
+
+    public int g() {
+        try {
+            if (this.e != null) {
+                return this.e.getStreamVolume(3);
+            }
+            return -1;
+        } catch (Throwable th) {
+            q.a("VolumeChangeObserver", "getCurrentMusicVolumeError: ", th);
+            return -1;
+        }
+    }
+
+    public f h() {
+        return this.b;
+    }
+
+    /* JADX INFO: compiled from: VolumeChangeObserver.java */
+    private static class a extends BroadcastReceiver {
+        private WeakReference<g> a;
+
+        public a(g gVar) {
+            this.a = new WeakReference<>(gVar);
+        }
+
+        @Override // android.content.BroadcastReceiver
+        public void onReceive(Context context, Intent intent) {
+            f fVarH;
+            int iG;
+            try {
+                if ("android.media.VOLUME_CHANGED_ACTION".equals(intent.getAction()) && intent.getIntExtra("android.media.EXTRA_VOLUME_STREAM_TYPE", -1) == 3) {
+                    q.b("VolumeChangeObserver", "Media volume change notification.......");
+                    g gVar = this.a.get();
+                    if (gVar == null || (fVarH = gVar.h()) == null || (iG = gVar.g()) == gVar.a()) {
+                        return;
+                    }
+                    gVar.a(iG);
+                    if (iG >= 0) {
+                        fVarH.b(iG);
+                    }
+                }
+            } catch (Throwable th) {
+                q.a("VolumeChangeObserver", "onVolumeChangedError: ", th);
+            }
+        }
+    }
+}

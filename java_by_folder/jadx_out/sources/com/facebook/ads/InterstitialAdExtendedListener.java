@@ -1,0 +1,6 @@
+package com.facebook.ads;
+
+/* JADX INFO: loaded from: /content/extracted_dex/classes2.dex */
+public interface InterstitialAdExtendedListener extends InterstitialAdListener, RewardedAdListener {
+    void onInterstitialActivityDestroyed();
+}

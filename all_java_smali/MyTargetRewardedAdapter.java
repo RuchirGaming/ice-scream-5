@@ -1,0 +1,5 @@
+package com.google.ads.mediation.mytarget;
+
+/* JADX INFO: loaded from: /content/extracted_dex/classes2.dex */
+public class MyTargetRewardedAdapter extends MyTargetMediationAdapter {
+}

@@ -1,0 +1,6 @@
+package com.google.android.gms.tasks;
+
+/* JADX INFO: loaded from: /content/extracted_dex/classes2.dex */
+public interface OnTokenCanceledListener {
+    void onCanceled();
+}

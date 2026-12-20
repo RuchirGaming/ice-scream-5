@@ -1,0 +1,41 @@
+package com.google.android.play.core.splitinstall;
+
+import android.content.Context;
+import android.content.Intent;
+
+/* JADX INFO: loaded from: /content/extracted_dex/classes2.dex */
+final class r implements d {
+    final /* synthetic */ SplitInstallSessionState a;
+    final /* synthetic */ Intent b;
+    final /* synthetic */ Context c;
+    final /* synthetic */ t d;
+
+    r(t tVar, SplitInstallSessionState splitInstallSessionState, Intent intent, Context context) {
+        this.d = tVar;
+        this.a = splitInstallSessionState;
+        this.b = intent;
+        this.c = context;
+    }
+
+    @Override // com.google.android.play.core.splitinstall.d
+    public final void a() {
+        t tVar = this.d;
+        tVar.d.post(new s(tVar, this.a, 5, 0));
+    }
+
+    @Override // com.google.android.play.core.splitinstall.d
+    public final void b() {
+        if (this.b.getBooleanExtra("triggered_from_app_after_verification", false)) {
+            this.d.a.b("Splits copied and verified more than once.", new Object[0]);
+        } else {
+            this.b.putExtra("triggered_from_app_after_verification", true);
+            this.c.sendBroadcast(this.b);
+        }
+    }
+
+    @Override // com.google.android.play.core.splitinstall.d
+    public final void c(int i) {
+        t tVar = this.d;
+        tVar.d.post(new s(tVar, this.a, 6, i));
+    }
+}

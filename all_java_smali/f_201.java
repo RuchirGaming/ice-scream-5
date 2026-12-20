@@ -1,0 +1,8 @@
+package com.google.android.play.core.internal;
+
+/* JADX INFO: loaded from: /content/extracted_dex/classes2.dex */
+public final class f extends Exception {
+    public f(String str) {
+        super(str);
+    }
+}

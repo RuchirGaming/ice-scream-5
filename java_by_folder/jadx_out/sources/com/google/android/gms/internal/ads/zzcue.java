@@ -1,0 +1,23 @@
+package com.google.android.gms.internal.ads;
+
+import java.util.concurrent.Executor;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-ads@@20.2.0 */
+/* JADX INFO: loaded from: /content/extracted_dex/classes2.dex */
+public final class zzcue implements zzgdq<zzdcx<zzcwv>> {
+    private final zzgeb<zzcom> zza;
+    private final zzgeb<Executor> zzb;
+
+    public zzcue(zzgeb<zzcom> zzgebVar, zzgeb<Executor> zzgebVar2) {
+        this.zza = zzgebVar;
+        this.zzb = zzgebVar2;
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzgeb
+    public final /* bridge */ /* synthetic */ Object zzb() {
+        zzcom zzcomVarZzb = this.zza.zzb();
+        zzflb zzflbVar = zzccz.zza;
+        zzgdw.zzb(zzflbVar);
+        return new zzdcx(zzcomVarZzb, zzflbVar);
+    }
+}

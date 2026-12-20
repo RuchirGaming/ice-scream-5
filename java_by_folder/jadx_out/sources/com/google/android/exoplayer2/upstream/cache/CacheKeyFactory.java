@@ -1,0 +1,22 @@
+package com.google.android.exoplayer2.upstream.cache;
+
+import com.google.android.exoplayer2.upstream.DataSpec;
+
+/* JADX INFO: loaded from: /content/extracted_dex/classes2.dex */
+public interface CacheKeyFactory {
+    public static final CacheKeyFactory DEFAULT = new CacheKeyFactory() { // from class: com.google.android.exoplayer2.upstream.cache.-$$Lambda$CacheKeyFactory$1jLlWe689L0MorqySW00RrqEDjI
+        @Override // com.google.android.exoplayer2.upstream.cache.CacheKeyFactory
+        public final String buildCacheKey(DataSpec dataSpec) {
+            return CacheKeyFactory.CC.lambda$static$0(dataSpec);
+        }
+    };
+
+    String buildCacheKey(DataSpec dataSpec);
+
+    /* JADX INFO: renamed from: com.google.android.exoplayer2.upstream.cache.CacheKeyFactory$-CC, reason: invalid class name */
+    public final /* synthetic */ class CC {
+        public static /* synthetic */ String lambda$static$0(DataSpec dataSpec) {
+            return dataSpec.key != null ? dataSpec.key : dataSpec.uri.toString();
+        }
+    }
+}

@@ -1,0 +1,7 @@
+package com.google.android.exoplayer2.source.dash;
+
+import java.io.IOException;
+
+/* JADX INFO: loaded from: /content/extracted_dex/classes2.dex */
+public final class DashManifestStaleException extends IOException {
+}
